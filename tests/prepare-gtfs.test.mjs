@@ -1,19 +1,19 @@
-import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { crc32, deflateRawSync } from 'node:zlib';
 import {
   mkdtemp,
-  rm,
-  readFile,
   readdir,
-  writeFile,
+  readFile,
+  rm,
   stat,
+  writeFile,
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { prepareGtfs } from '../src/lib/prepare-gtfs.ts';
-import { generateInWorker } from '../src/lib/generation-worker.ts';
+import { mock, test } from 'node:test';
+import { crc32, deflateRawSync } from 'node:zlib';
 import { createGenerationEventStream } from '../src/lib/generation-event-stream.ts';
+import { generateInWorker } from '../src/lib/generation-worker.ts';
+import { prepareGtfs } from '../src/lib/prepare-gtfs.ts';
 import { readGenerationStream } from '../src/lib/read-generation-stream.ts';
 
 // Minimal ZIP fixture builder, including deliberately dishonest size metadata.

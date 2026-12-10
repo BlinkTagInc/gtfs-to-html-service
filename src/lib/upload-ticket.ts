@@ -15,7 +15,10 @@ export const createUploadTicket = () => {
   return { pathname, ticket: `${expires}.${sign(`${pathname}:${expires}`)}` };
 };
 
-export const verifyUploadTicket = (pathname: unknown, ticket: unknown) => {
+export const verifyUploadTicket = (
+  pathname: unknown,
+  ticket: unknown,
+): ticket is string => {
   if (!isUploadPathname(pathname) || typeof ticket !== 'string') {
     return false;
   }

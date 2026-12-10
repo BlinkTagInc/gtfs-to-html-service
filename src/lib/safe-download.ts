@@ -1,12 +1,12 @@
 import { lookup } from 'node:dns/promises';
-import { isIP } from 'node:net';
+import { createWriteStream } from 'node:fs';
 import { request as httpRequest, type IncomingMessage } from 'node:http';
 import { request as httpsRequest } from 'node:https';
-import { createWriteStream } from 'node:fs';
+import { isIP } from 'node:net';
 import { pipeline } from 'node:stream/promises';
 import ipaddr from 'ipaddr.js';
-import { MAX_UPLOAD_BYTES } from './upload-limits.ts';
 import { SecurityError } from './security-error.ts';
+import { MAX_UPLOAD_BYTES } from './upload-limits.ts';
 
 export const isPublicAddress = (address: string) => {
   if (!ipaddr.isValid(address)) {

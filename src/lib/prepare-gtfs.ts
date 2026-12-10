@@ -1,14 +1,14 @@
-import StreamZip from 'node-stream-zip';
-import { mkdir, rm } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { mkdir, rm } from 'node:fs/promises';
+import { dirname, join, posix } from 'node:path';
 import { pipeline } from 'node:stream/promises';
+import StreamZip from 'node-stream-zip';
 import { SecurityError } from './security-error.ts';
 
 export const MAX_EXPANDED_BYTES = 200_000_000;
 export const MAX_ZIP_ENTRIES = 100;
 
-// Files read by gtfs-to-html 2.13, including the attributes used by node-gtfs's
+// Files read by gtfs-to-html 2.15, including the attributes used by node-gtfs's
 // GeoJSON helpers. Recheck this list when upgrading the generator.
 const TIMETABLE_FILES = new Set([
   'agency.txt',
@@ -72,6 +72,7 @@ export const prepareGtfs = async (
             !part ||
             part === '.' ||
             part === '..' ||
+            // biome-ignore lint/suspicious/noControlCharactersInRegex: Archive paths must exclude control characters.
             /[\\:\x00-\x1f]/.test(part),
         ) ||
         entry.encrypted ||
@@ -80,7 +81,7 @@ export const prepareGtfs = async (
         throw new SecurityError('GTFS ZIP contains an unsupported file.');
       }
       // Flatten a single feed folder; never extract archive-controlled paths.
-      const name = parts.at(-1)!.toLowerCase();
+      const name = posix.basename(entry.name).toLowerCase();
       if (names.has(name)) {
         throw new SecurityError('GTFS ZIP contains duplicate filenames.');
       }

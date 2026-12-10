@@ -1,9 +1,9 @@
+import { type HandleUploadBody, handleUpload } from '@vercel/blob/client';
+import { deleteUpload } from '@/lib/blob-upload';
 import { SecurityError } from '@/lib/security-error';
 import { claimUpload } from '@/lib/upload-claims';
-import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
-import { createUploadTicket, verifyUploadTicket } from '@/lib/upload-ticket';
 import { MAX_UPLOAD_BYTES } from '@/lib/upload-limits';
-import { deleteUpload } from '@/lib/blob-upload';
+import { createUploadTicket, verifyUploadTicket } from '@/lib/upload-ticket';
 
 export const runtime = 'nodejs';
 
@@ -33,7 +33,7 @@ export const POST = async (request: Request) => {
         if (!verifyUploadTicket(pathname, ticket)) {
           throw new Error('Invalid upload ticket.');
         }
-        await claimUpload(pathname, ticket!, 'upload');
+        await claimUpload(pathname, ticket, 'upload');
         return {
           allowedContentTypes: ['application/zip'],
           maximumSizeInBytes: MAX_UPLOAD_BYTES,

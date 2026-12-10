@@ -1,18 +1,23 @@
 # GTFS to HTML as a Service
 
-This project is a next.js app that runs on a server and uses [GTFS-to-HTML](https://github.com/BlinkTagInc/gtfs-to-html) to generate HTML or CSV schedules from transit data in GTFS format.
+This project is a Next.js app that runs on a server and uses [GTFS-to-HTML](https://github.com/BlinkTagInc/gtfs-to-html) to generate HTML or CSV schedules from transit data in GTFS format.
 
 Try it out at https://run.gtfstohtml.com/.
 
 ## Setup
 
+Use Node.js 24.22.3 or later on the 24.x line, or Node.js 26 or later, and pnpm 12.28.0.
+
 ### Install dependencies
 
-    npm install
+    pnpm install --frozen-lockfile
 
 ## Running Locally
 
-    npm run dev
+    pnpm dev
+
+Run `pnpm lint` to check linting and formatting, `pnpm format` to format files,
+and `pnpm typecheck` and `pnpm test` to check types and run the tests.
 
 ### File uploads (Vercel Blob)
 
@@ -46,8 +51,8 @@ closed; cleanup failures are logged and retried by cron.
 
     git clone https://github.com/BlinkTagInc/gtfs-to-html-service.git
     cd gtfs-to-html-service
-    npm install
-    npm run build
+    pnpm install --frozen-lockfile
+    pnpm build
 
 Each Node.js process admits one active job, covering download, extraction, generation, and response streaming to limit temporary disk and memory usage. Overlapping requests to that process receive `GENERATION_BUSY` and can be retried (HTTP 503 for direct ZIP requests, an error event for streaming requests whose headers have already been sent). Separate Vercel instances can run jobs independently. Worker isolation does not increase the function's memory limit.
 

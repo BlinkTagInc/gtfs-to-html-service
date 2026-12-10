@@ -32,7 +32,7 @@ export const downloadUpload = async (
     access: 'private',
     abortSignal: signal,
   });
-  if (!result || result.statusCode !== 200) {
+  if (result?.statusCode !== 200) {
     throw new Error('Uploaded GTFS is unavailable.');
   }
   if (result.blob.size > MAX_UPLOAD_BYTES) {

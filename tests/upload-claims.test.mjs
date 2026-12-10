@@ -1,11 +1,12 @@
-import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
+import { mock, test } from 'node:test';
 import { createUploadTicket } from '../src/lib/upload-ticket.ts';
+
 process.env.BLOB_READ_WRITE_TOKEN = 'test-only-secret';
 const markers = new Set();
 class BlobPreconditionFailedError extends Error {}
 mock.module('@vercel/blob', {
-  namedExports: {
+  exports: {
     BlobPreconditionFailedError,
     put: async (path, body, options) => {
       // Match the SDK's body validation so empty strings cannot pass this mock.

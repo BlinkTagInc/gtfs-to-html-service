@@ -1,5 +1,5 @@
-import type { TimetablePreview } from './preview-policy.ts';
 import type { GenerationEvent, GenerationLog } from './generation-events';
+import type { TimetablePreview } from './preview-policy.ts';
 
 export type GenerationResult =
   | { blob: Blob; agencies: string; preview?: TimetablePreview }
@@ -77,8 +77,11 @@ export const readGenerationStream = async (
     while (true) {
       const { done, value } = await reader.read();
       pending += decoder.decode(value, { stream: !done });
-      let newline: number;
-      while ((newline = pending.indexOf('\n')) >= 0) {
+      for (
+        let newline = pending.indexOf('\n');
+        newline >= 0;
+        newline = pending.indexOf('\n')
+      ) {
         const line = pending.slice(0, newline);
         pending = pending.slice(newline + 1);
         if (line) {

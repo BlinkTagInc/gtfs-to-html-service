@@ -13,7 +13,7 @@ export default function Home() {
             alt="GTFS-to-HTML Logo"
             width={180}
             height={180}
-            priority
+            preload
           />
         </div>
         <div className="max-w-[650px] mx-auto mt-8 text-center">

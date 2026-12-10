@@ -85,7 +85,7 @@ export const GTFSConfigSchema = z.object({
   coordinatePrecision: z.number().min(0).max(10).optional(),
   showArrivalOnDifference: z
     .union([z.number().min(0), z.nan()])
-    .transform((val) => (isNaN(val) ? undefined : val))
+    .transform((val) => (Number.isNaN(val) ? undefined : val))
     .optional(),
   useParentStation: z.boolean().optional(),
 

@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
-import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback, useEffect, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import {
-  GTFSConfigSchema,
-  type GTFSConfig,
   defaultGTFSConfig,
+  type GTFSConfig,
+  GTFSConfigSchema,
 } from '@/types/gtfs-config';
 
 interface ConfigurationFormProps {
@@ -25,7 +25,6 @@ export const ConfigurationForm = ({
     control,
     formState: { errors },
     getValues,
-    setValue,
     watch,
   } = useForm<GTFSConfig>({
     resolver: zodResolver(GTFSConfigSchema),
@@ -48,7 +47,7 @@ export const ConfigurationForm = ({
 
   // Watch for form changes and trigger handleFormChange
   useEffect(() => {
-    const subscription = watch((value, { name, type }) => {
+    const subscription = watch((_value, { type }) => {
       if (type === 'change') {
         handleFormChange();
       }
@@ -88,11 +87,15 @@ export const ConfigurationForm = ({
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="startDate"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Start Date (Optional)
           </label>
           <div className="relative">
             <input
+              id="startDate"
               key="startDate"
               type="text"
               {...register('startDate')}
@@ -113,11 +116,15 @@ export const ConfigurationForm = ({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="endDate"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             End Date (Optional)
           </label>
           <div className="relative">
             <input
+              id="endDate"
               key="endDate"
               type="text"
               {...register('endDate')}
@@ -139,10 +146,14 @@ export const ConfigurationForm = ({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="defaultOrientation"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Default Timetable Orientation
         </label>
         <select
+          id="defaultOrientation"
           key="defaultOrientation"
           {...register('defaultOrientation')}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -154,10 +165,14 @@ export const ConfigurationForm = ({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="menuType"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Menu Type
         </label>
         <select
+          id="menuType"
           {...register('menuType')}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
         >
@@ -173,6 +188,7 @@ export const ConfigurationForm = ({
           control={control}
           render={({ field: { onChange, value } }) => (
             <input
+              id="groupTimetablesIntoPages"
               type="checkbox"
               checked={Boolean(value)}
               onChange={(e) => onChange(e.target.checked)}
@@ -180,7 +196,10 @@ export const ConfigurationForm = ({
             />
           )}
         />
-        <label className="ml-2 block text-sm text-gray-700">
+        <label
+          htmlFor="groupTimetablesIntoPages"
+          className="ml-2 block text-sm text-gray-700"
+        >
           Group timetables for same route onto one page
         </label>
       </div>
@@ -190,10 +209,14 @@ export const ConfigurationForm = ({
   const renderOutputSettings = () => (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="outputFormat"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Output Format
         </label>
         <select
+          id="outputFormat"
           {...register('outputFormat')}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
         >
@@ -217,6 +240,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="beautify"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -224,7 +248,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="beautify"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Beautify HTML output
           </label>
         </div>
@@ -235,6 +262,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="noHead"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -242,7 +270,7 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label htmlFor="noHead" className="ml-2 block text-sm text-gray-700">
             Skip HTML header and footer
           </label>
         </div>
@@ -259,6 +287,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="showRouteTitle"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -266,7 +295,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="showRouteTitle"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Show route title at top of timetable
           </label>
         </div>
@@ -277,6 +309,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="showCalendarExceptions"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -284,7 +317,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="showCalendarExceptions"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Show calendar exceptions below timetables
           </label>
         </div>
@@ -295,6 +331,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="showDuplicateTrips"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -302,7 +339,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="showDuplicateTrips"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Show duplicate trips with identical stops and times
           </label>
         </div>
@@ -313,6 +353,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="showOnlyTimepoint"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -320,7 +361,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="showOnlyTimepoint"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Show only timepoint stops
           </label>
         </div>
@@ -331,6 +375,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="showStopCity"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -338,7 +383,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="showStopCity"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Show city for each stop
           </label>
         </div>
@@ -349,6 +397,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="showStopDescription"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -356,7 +405,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="showStopDescription"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Show stop descriptions
           </label>
         </div>
@@ -368,6 +420,7 @@ export const ConfigurationForm = ({
               control={control}
               render={({ field: { onChange, value } }) => (
                 <input
+                  id="showStoptimesForRequestStops"
                   type="checkbox"
                   checked={Boolean(value)}
                   onChange={(e) => onChange(e.target.checked)}
@@ -375,7 +428,10 @@ export const ConfigurationForm = ({
                 />
               )}
             />
-            <label className="ml-2 block text-sm text-gray-700">
+            <label
+              htmlFor="showStoptimesForRequestStops"
+              className="ml-2 block text-sm text-gray-700"
+            >
               Show times for request pickup/dropoff stops
             </label>
           </div>
@@ -391,6 +447,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="linkStopUrls"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -398,17 +455,24 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="linkStopUrls"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Link stop names to stop URLs
           </label>
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="showArrivalOnDifference"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Show Arrival Time Difference Threshold
         </label>
         <input
+          id="showArrivalOnDifference"
           type="number"
           step="0.1"
           min="0"
@@ -426,10 +490,14 @@ export const ConfigurationForm = ({
   const renderDateTimeSettings = () => (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="dateFormat"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Date Format
         </label>
         <input
+          id="dateFormat"
           key="dateFormat"
           type="text"
           {...register('dateFormat')}
@@ -442,10 +510,14 @@ export const ConfigurationForm = ({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="timeFormat"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Time Format
         </label>
         <input
+          id="timeFormat"
           key="timeFormat"
           type="text"
           {...register('timeFormat')}
@@ -457,10 +529,10 @@ export const ConfigurationForm = ({
         </div>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+      <fieldset>
+        <legend className="block text-sm font-medium text-gray-700 mb-1">
           Weekday Names
-        </label>
+        </legend>
         <div className="grid grid-cols-3 sm:grid-cols-7 gap-2">
           {[
             'Monday',
@@ -473,23 +545,25 @@ export const ConfigurationForm = ({
           ].map((day, index) => (
             <input
               key={day}
+              aria-label={day}
               type="text"
               {...register(`daysStrings.${index}` as const)}
               className="px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-[#3230AD]"
             />
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+      <fieldset>
+        <legend className="block text-sm font-medium text-gray-700 mb-1">
           Weekday Abbreviations
-        </label>
+        </legend>
         <div className="grid grid-cols-3 sm:grid-cols-7 gap-2">
           {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(
             (day, index) => (
               <input
                 key={day}
+                aria-label={day}
                 type="text"
                 {...register(`daysShortStrings.${index}` as const)}
                 className="px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-[#3230AD]"
@@ -497,7 +571,7 @@ export const ConfigurationForm = ({
             ),
           )}
         </div>
-      </div>
+      </fieldset>
     </div>
   );
 
@@ -505,20 +579,28 @@ export const ConfigurationForm = ({
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="noServiceSymbol"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             No Service Symbol
           </label>
           <input
+            id="noServiceSymbol"
             type="text"
             {...register('noServiceSymbol')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="noServiceText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             No Service Text
           </label>
           <input
+            id="noServiceText"
             type="text"
             {...register('noServiceText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -528,20 +610,28 @@ export const ConfigurationForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="noPickupSymbol"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             No Pickup Symbol
           </label>
           <input
+            id="noPickupSymbol"
             type="text"
             {...register('noPickupSymbol')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="noPickupText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             No Pickup Text
           </label>
           <input
+            id="noPickupText"
             type="text"
             {...register('noPickupText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -551,20 +641,28 @@ export const ConfigurationForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="noDropoffSymbol"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             No Dropoff Symbol
           </label>
           <input
+            id="noDropoffSymbol"
             type="text"
             {...register('noDropoffSymbol')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="noDropoffText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             No Dropoff Text
           </label>
           <input
+            id="noDropoffText"
             type="text"
             {...register('noDropoffText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -574,20 +672,28 @@ export const ConfigurationForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="requestPickupSymbol"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Request Pickup Symbol
           </label>
           <input
+            id="requestPickupSymbol"
             type="text"
             {...register('requestPickupSymbol')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="requestPickupText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Request Pickup Text
           </label>
           <input
+            id="requestPickupText"
             type="text"
             {...register('requestPickupText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -597,20 +703,28 @@ export const ConfigurationForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="requestDropoffSymbol"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Request Dropoff Symbol
           </label>
           <input
+            id="requestDropoffSymbol"
             type="text"
             {...register('requestDropoffSymbol')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="requestDropoffText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Request Dropoff Text
           </label>
           <input
+            id="requestDropoffText"
             type="text"
             {...register('requestDropoffText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -620,20 +734,28 @@ export const ConfigurationForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="interpolatedStopSymbol"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Interpolated Stop Symbol
           </label>
           <input
+            id="interpolatedStopSymbol"
             type="text"
             {...register('interpolatedStopSymbol')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="interpolatedStopText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Interpolated Stop Text
           </label>
           <input
+            id="interpolatedStopText"
             type="text"
             {...register('interpolatedStopText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -643,10 +765,14 @@ export const ConfigurationForm = ({
 
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="serviceProvidedOnText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Service Provided Text
           </label>
           <input
+            id="serviceProvidedOnText"
             type="text"
             {...register('serviceProvidedOnText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -654,10 +780,14 @@ export const ConfigurationForm = ({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="serviceNotProvidedOnText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Service Not Provided Text
           </label>
           <input
+            id="serviceNotProvidedOnText"
             type="text"
             {...register('serviceNotProvidedOnText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -665,10 +795,14 @@ export const ConfigurationForm = ({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="noRegularServiceDaysText"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             No Regular Service Days Text
           </label>
           <input
+            id="noRegularServiceDaysText"
             type="text"
             {...register('noRegularServiceDaysText')}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
@@ -676,10 +810,14 @@ export const ConfigurationForm = ({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="effectiveDate"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Effective Date (Optional)
           </label>
           <input
+            id="effectiveDate"
             type="text"
             {...register('effectiveDate')}
             placeholder="e.g., March 15, 2024"
@@ -706,6 +844,7 @@ export const ConfigurationForm = ({
           control={control}
           render={({ field: { onChange, value } }) => (
             <input
+              id="showMap"
               type="checkbox"
               checked={Boolean(value)}
               onChange={(e) => onChange(e.target.checked)}
@@ -713,16 +852,20 @@ export const ConfigurationForm = ({
             />
           )}
         />
-        <label className="ml-2 block text-sm text-gray-700">
+        <label htmlFor="showMap" className="ml-2 block text-sm text-gray-700">
           Show route map on timetable
         </label>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="mapStyleUrl"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Map Style URL
         </label>
         <input
+          id="mapStyleUrl"
           key="mapStyleUrl"
           type="url"
           {...register('mapStyleUrl')}
@@ -739,10 +882,14 @@ export const ConfigurationForm = ({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="coordinatePrecision"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Coordinate Precision
         </label>
         <input
+          id="coordinatePrecision"
           type="number"
           min="0"
           max="10"
@@ -759,10 +906,14 @@ export const ConfigurationForm = ({
   const renderAdvancedSettings = () => (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor="sortingAlgorithm"
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           Trip Sorting Algorithm
         </label>
         <select
+          id="sortingAlgorithm"
           {...register('sortingAlgorithm')}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3230AD]"
         >
@@ -784,6 +935,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="allowEmptyTimetables"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -791,7 +943,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="allowEmptyTimetables"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Generate timetables with no trips
           </label>
         </div>
@@ -802,6 +957,7 @@ export const ConfigurationForm = ({
             control={control}
             render={({ field: { onChange, value } }) => (
               <input
+                id="useParentStation"
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(e.target.checked)}
@@ -809,7 +965,10 @@ export const ConfigurationForm = ({
               />
             )}
           />
-          <label className="ml-2 block text-sm text-gray-700">
+          <label
+            htmlFor="useParentStation"
+            className="ml-2 block text-sm text-gray-700"
+          >
             Use parent station instead of platform stop_id
           </label>
         </div>
@@ -861,27 +1020,11 @@ export const ConfigurationForm = ({
             ))}
           </div>
         </div>
-
-        {/* Mobile Header */}
-        <div className="bg-white border-b border-gray-200 px-4 py-3">
-          <h4 className="text-lg font-bold text-gray-900">
-            {sections.find((s) => s.id === activeSection)?.label}
-          </h4>
-          <p className="text-sm text-gray-600 mt-1">
-            {getSectionDescription(activeSection)}
-          </p>
-        </div>
-
-        {/* Mobile Content */}
-        <div className="px-4 py-4">
-          <form key={activeSection}>{renderSection()}</form>
-        </div>
       </div>
 
-      {/* Desktop Layout */}
-      <div className="hidden md:flex min-h-[420px]">
+      <div className="md:flex md:min-h-[420px]">
         {/* Desktop Sidebar Navigation */}
-        <div className="w-48 bg-gray-50 border-r border-gray-200 flex flex-col">
+        <div className="hidden w-48 bg-gray-50 border-r border-gray-200 md:flex md:flex-col">
           <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
             {sections.map((section) => (
               <button
@@ -903,24 +1046,21 @@ export const ConfigurationForm = ({
           </nav>
         </div>
 
-        {/* Desktop Main Content */}
         <div className="flex-1 relative">
-          {/* Desktop Header */}
-          <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-5 py-4">
+          <div className="md:sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 md:px-5 md:py-4">
             <div className="flex items-center justify-between">
               <div>
                 <h4 className="text-lg font-bold text-gray-900">
                   {sections.find((s) => s.id === activeSection)?.label}
                 </h4>
-                <div className="text-sm text-gray-600 mt-0.5">
+                <div className="text-sm text-gray-600 mt-1 md:mt-0.5">
                   {getSectionDescription(activeSection)}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Desktop Content */}
-          <div className="px-5 py-5 max-h-[calc(100vh-200px)] overflow-y-auto">
+          <div className="p-4 md:p-5 md:max-h-[calc(100vh-200px)] md:overflow-y-auto">
             <form key={activeSection}>
               <div className="max-w-4xl">{renderSection()}</div>
             </form>

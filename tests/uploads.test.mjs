@@ -1,13 +1,13 @@
-import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { mock, test } from 'node:test';
+import { MAX_UPLOAD_BYTES } from '../src/lib/upload-limits.ts';
 import {
   createUploadTicket,
   verifyUploadTicket,
 } from '../src/lib/upload-ticket.ts';
-import { MAX_UPLOAD_BYTES } from '../src/lib/upload-limits.ts';
 
 process.env.BLOB_READ_WRITE_TOKEN = 'test-only-secret';
 
@@ -39,7 +39,7 @@ let blobResult;
 let deleteFails = false;
 const deleted = [];
 mock.module('@vercel/blob', {
-  namedExports: {
+  exports: {
     get: async () => blobResult,
     put: async (pathname, body, options) => {
       assert.equal(body.length, 0);
@@ -54,8 +54,9 @@ mock.module('@vercel/blob', {
     },
   },
 });
-const { downloadUpload, deleteUpload } =
-  await import('../src/lib/blob-upload.ts');
+const { downloadUpload, deleteUpload } = await import(
+  '../src/lib/blob-upload.ts'
+);
 
 const makeBlob = (size, actualSize = size) => ({
   statusCode: 200,

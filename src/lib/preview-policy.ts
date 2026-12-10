@@ -43,6 +43,7 @@ export const safePreviewPath = (parts: string[]) => {
         part.length > 0 &&
         part !== '.' &&
         part !== '..' &&
+        // biome-ignore lint/suspicious/noControlCharactersInRegex: Preview paths must exclude control characters.
         !/[\\/\x00-\x1f\x7f]/.test(part),
     )
   );

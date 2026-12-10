@@ -1,5 +1,5 @@
-import { after, NextResponse } from 'next/server';
 import { track } from '@vercel/analytics/server';
+import { after, NextResponse } from 'next/server';
 
 import { createGenerationEventStream } from './generation-event-stream';
 import { GENERATION_STREAM_TYPE } from './generation-events';

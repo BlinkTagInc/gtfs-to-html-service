@@ -1,14 +1,14 @@
-import { publishPreview } from './timetable-preview.ts';
-import type { TimetablePreview } from './preview-policy.ts';
 import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { GenerationEvent } from './generation-events.ts';
+import { cleanupGeneration } from './generation-files.ts';
 
 import { generateInWorker } from './generation-worker.ts';
-import { cleanupGeneration } from './generation-files.ts';
 import { getPublicGtfsErrorResponse } from './gtfs-error.ts';
+import type { TimetablePreview } from './preview-policy.ts';
 import { publicGenerationMessage } from './public-generation-message.ts';
-import type { GenerationEvent } from './generation-events.ts';
+import { publishPreview } from './timetable-preview.ts';
 
 export const createGenerationEventStream = (
   config: Record<string, unknown>,
@@ -149,9 +149,10 @@ export const createGenerationEventStream = (
             'Preview could not be published. Your ZIP download is still available.',
         };
       }
-      const { size } = await stat(timetablePath);
+      // The worker creates this archive in a temporary directory at request time.
+      const { size } = await stat(/* turbopackIgnore: true */ timetablePath);
       yield { type: 'archive', agencies, size, preview };
-      const file = createReadStream(timetablePath, {
+      const file = createReadStream(/* turbopackIgnore: true */ timetablePath, {
         signal,
         highWaterMark: 48 * 1024,
       });

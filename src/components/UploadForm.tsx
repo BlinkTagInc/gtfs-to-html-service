@@ -1,23 +1,20 @@
 'use client';
 
-import { archiveFilename } from '@/lib/archive-filename';
-import type { TimetablePreview } from '@/lib/preview-policy';
 import { upload } from '@vercel/blob/client';
-import { MAX_UPLOAD_BYTES } from '@/lib/upload-limits';
-
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { useDropzone, type FileRejection } from 'react-dropzone';
-
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { type FileRejection, useDropzone } from 'react-dropzone';
+import { archiveFilename } from '@/lib/archive-filename';
 import {
   GENERATION_STREAM_TYPE,
   type GenerationLog,
 } from '@/lib/generation-events';
+import type { TimetablePreview } from '@/lib/preview-policy';
 import { readGenerationStream } from '@/lib/read-generation-stream';
-
+import { MAX_UPLOAD_BYTES } from '@/lib/upload-limits';
+import { defaultGTFSConfig, type GTFSConfig } from '@/types/gtfs-config';
+import { ConfigurationForm } from './ConfigurationForm';
 import { Loading } from './Loading';
 import SuccessMessage from './SuccessMessage';
-import { ConfigurationForm } from './ConfigurationForm';
-import { type GTFSConfig, defaultGTFSConfig } from '@/types/gtfs-config';
 
 const DEFAULT_CLIENT_ERROR_MESSAGE =
   'Error processing GTFS. For help, email gtfs@blinktag.com with the GTFS you are trying to use.';
@@ -159,7 +156,10 @@ const UploadForm = () => {
   const [
     { logs: generationLogs, truncated: logsTruncated },
     setGenerationOutput,
-  ] = useState<{ logs: GenerationLog[]; truncated: boolean }>({
+  ] = useState<{
+    logs: (GenerationLog & { id: number })[];
+    truncated: boolean;
+  }>({
     logs: [],
     truncated: false,
   });
@@ -180,7 +180,7 @@ const UploadForm = () => {
   }, [loading]);
 
   useEffect(() => {
-    if (logPanel.current) {
+    if (generationLogs.length > 0 && logPanel.current) {
       logPanel.current.scrollTop = logPanel.current.scrollHeight;
     }
   }, [generationLogs]);
@@ -188,10 +188,11 @@ const UploadForm = () => {
   const appendLog = useCallback((log: GenerationLog) => {
     setGenerationOutput((previous) => {
       const logs = [...previous.logs];
+      const id = (logs.at(-1)?.id ?? 0) + 1;
       if (log.overwrite && logs.at(-1)?.overwrite) {
         logs.pop();
       }
-      logs.push(log);
+      logs.push({ ...log, id });
       return {
         logs: logs.slice(-200),
         truncated: previous.truncated || logs.length > 200,
@@ -412,6 +413,7 @@ const UploadForm = () => {
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
               <input {...getInputProps()} />
               <svg
+                aria-hidden="true"
                 className="w-10 h-10 mb-3 text-gray-400"
                 fill="none"
                 stroke="currentColor"
@@ -466,15 +468,16 @@ const UploadForm = () => {
             role="log"
             aria-live="off"
             aria-label="Generation output"
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll the generation log.
             tabIndex={0}
             className={`bg-slate-950 text-slate-200 max-h-80 overflow-y-auto pt-4 px-4 pb-2 font-mono text-xs leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sky-400 ${loading ? 'border-t border-slate-700' : ''}`}
           >
             {loading && generationLogs.length === 0 && (
               <div className="mb-2">Generating HTML timetables</div>
             )}
-            {generationLogs.map((log, index) => (
+            {generationLogs.map((log) => (
               <div
-                key={index}
+                key={log.id}
                 className={`${
                   log.level === 'error'
                     ? 'text-red-300'

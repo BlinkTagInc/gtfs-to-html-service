@@ -1,20 +1,20 @@
-import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { mock, test } from 'node:test';
 import {
-  previewExpiry,
   PREVIEW_LIFETIME_MS,
-  safePreviewPath,
+  previewExpiry,
   previewHeaders,
+  safePreviewPath,
 } from '../src/lib/preview-policy.ts';
 
 const objects = new Map();
 const uploadedTimes = new Map();
 let failUpload = false;
 mock.module('@vercel/blob', {
-  namedExports: {
+  exports: {
     put: async (pathname, stream, options) => {
       assert.equal(options.access, 'private');
       if (failUpload && pathname.endsWith('.css')) {
@@ -45,8 +45,9 @@ mock.module('@vercel/blob', {
     },
   },
 });
-const { publishPreview, cleanupPreviews } =
-  await import('../src/lib/timetable-preview.ts');
+const { publishPreview, cleanupPreviews } = await import(
+  '../src/lib/timetable-preview.ts'
+);
 
 test('preview identifiers expire at 48 hours and reject forged paths', () => {
   const created = Date.now() - PREVIEW_LIFETIME_MS;

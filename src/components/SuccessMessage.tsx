@@ -1,9 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { archiveFilename } from '@/lib/archive-filename';
 import type { TimetablePreview } from '@/lib/preview-policy';
-import Image from 'next/image';
 
 const CONSULTING_EMAIL = 'gtfs@blinktag.com';
 
@@ -59,6 +59,7 @@ const SuccessMessage = ({
       <div className="w-full rounded-lg border border-[#008000]/30 bg-green-50 px-4 py-3 flex flex-col items-center justify-center">
         <div className="flex items-center justify-center w-16 h-16 bg-green-200 rounded-full">
           <svg
+            aria-hidden="true"
             className="w-12 h-12 text-green-600"
             fill="none"
             stroke="currentColor"
@@ -204,7 +205,11 @@ const SuccessMessage = ({
       </p>
 
       <div className="flex flex-row justify-center">
-        <button className="mt-5 btn cursor-pointer" onClick={() => clear()}>
+        <button
+          type="button"
+          className="mt-5 btn cursor-pointer"
+          onClick={() => clear()}
+        >
           &larr; Generate More Timetables
         </button>
       </div>

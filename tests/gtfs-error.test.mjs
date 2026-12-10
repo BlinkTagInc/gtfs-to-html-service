@@ -1,5 +1,5 @@
-import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { test } from 'node:test';
 import { GtfsError, GtfsErrorCode, GtfsToHtmlError } from 'gtfs-to-html';
 import { getPublicGtfsErrorResponse } from '../src/lib/gtfs-error.ts';
 

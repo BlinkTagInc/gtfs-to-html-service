@@ -1,7 +1,7 @@
-import { checkGenerationResources } from './generation-resource-limits.ts';
 import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import type { GenerationLog } from './generation-events.ts';
+import { checkGenerationResources } from './generation-resource-limits.ts';
 import { publicGenerationMessage } from './public-generation-message.ts';
 
 // Leave room in the routes' 900-second budget for termination and cleanup.

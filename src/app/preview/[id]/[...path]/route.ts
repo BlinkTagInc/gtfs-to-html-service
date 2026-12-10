@@ -2,15 +2,15 @@ import { get } from '@vercel/blob';
 import {
   PREVIEW_PREFIX,
   previewExpiry,
-  safePreviewPath,
   previewHeaders,
+  safePreviewPath,
 } from '@/lib/preview-policy';
 
 export const runtime = 'nodejs';
 
 export const GET = async (
   request: Request,
-  context: { params: Promise<{ id: string; path: string[] }> },
+  context: RouteContext<'/preview/[id]/[...path]'>,
 ) => {
   const { id, path } = await context.params;
   const expiry = previewExpiry(id);
@@ -37,7 +37,7 @@ export const GET = async (
       access: 'private',
       abortSignal: request.signal,
     });
-    if (!blob || blob.statusCode !== 200) {
+    if (blob?.statusCode !== 200) {
       return unavailable(404, 'Preview file not found.');
     }
     const uploadedExpiry = previewExpiry(id, blob.blob.uploadedAt);

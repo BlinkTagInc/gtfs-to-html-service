@@ -1,12 +1,10 @@
-import { archiveFilename, archiveDisposition } from './archive-filename';
-import { publishPreview } from './timetable-preview';
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { after, NextResponse } from 'next/server';
 import { track } from '@vercel/analytics/server';
-
+import { after, NextResponse } from 'next/server';
+import { archiveDisposition, archiveFilename } from './archive-filename';
 import { createGenerationStream } from './generation-files';
+import { publishPreview } from './timetable-preview';
 
 export const generationResponse = async (
   timetablePath: string,

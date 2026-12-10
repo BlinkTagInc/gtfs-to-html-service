@@ -1,16 +1,16 @@
-import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { Readable } from 'node:stream';
 import { EventEmitter } from 'node:events';
-import { mkdtemp, rm, readFile, writeFile, truncate } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, truncate, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Readable } from 'node:stream';
+import { mock, test } from 'node:test';
 
 let addresses = [{ address: '8.8.8.8', family: 4 }];
 let responses = [];
 let requests = 0;
 mock.module('node:dns/promises', {
-  namedExports: { lookup: async () => addresses },
+  exports: { lookup: async () => addresses },
 });
 const request = (url, options, callback) => {
   requests++;
@@ -23,8 +23,8 @@ const request = (url, options, callback) => {
   emitter.end = () => callback(responses.shift());
   return emitter;
 };
-mock.module('node:http', { namedExports: { request } });
-mock.module('node:https', { namedExports: { request } });
+mock.module('node:http', { exports: { request } });
+mock.module('node:https', { exports: { request } });
 const { validateDownloadUrl, isPublicAddress, downloadPublicGtfs } =
   await import('../src/lib/safe-download.ts');
 const response = (data, headers = {}, statusCode = 200) =>
@@ -116,8 +116,9 @@ test('downloads pin public DNS and bound redirects, declared and actual bytes', 
   }
 });
 
-const { checkGenerationResources } =
-  await import('../src/lib/generation-resource-limits.ts');
+const { checkGenerationResources } = await import(
+  '../src/lib/generation-resource-limits.ts'
+);
 test('generation budget detects oversized output', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'generation-budget-'));
   try {
@@ -132,8 +133,9 @@ test('generation budget detects oversized output', async () => {
   }
 });
 
-const { reserveGeneration, cleanupGeneration } =
-  await import('../src/lib/generation-files.ts');
+const { reserveGeneration, cleanupGeneration } = await import(
+  '../src/lib/generation-files.ts'
+);
 test('admission covers preprocessing and losing cleanup cannot release the active job', async () => {
   const winner = await mkdtemp(join(tmpdir(), 'admission-winner-'));
   const loser = await mkdtemp(join(tmpdir(), 'admission-loser-'));
