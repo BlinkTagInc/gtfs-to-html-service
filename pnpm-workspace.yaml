@@ -1,9 +1,13 @@
 allowBuilds:
   puppeteer: true
 minimumReleaseAgeExclude:
-  - '@hookform/resolvers@7.0.13'
+  - '@hookform/resolvers@7.0.17'
+  - gtfs-to-html@2.15.3
+  - gtfs@5.0.0-beta.3
+  - react-dropzone@20.2.3
 overrides:
+  'js-beautify@2.0.3>glob@13': 14.0.6
   'minimatch@>=7.0.0 <11.0.10': 11.0.12
-  'protobufjs-cli>glob@8': 14.0.6
-  'glob@>=9.0.0 <14.0.6': 14.0.6
   'zod@<4.6.6': 4.6.7
+  # The published bindings include generated code. Only their build uses the CLI.
+  'gtfs-realtime-bindings@3.0.0>protobufjs-cli': '-'
